@@ -1,24 +1,12 @@
-//
-//  ContentView.swift
-//  LetterFall
-//
-//  Created by Paola Vargas on 09/01/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @StateObject private var game = GameViewModel()
 
-#Preview {
-    ContentView()
+    var body: some View {
+        NavigationStack {
+            StartView()
+        }
+        .environmentObject(game) // ✅ SOLO AQUÍ (una vez)
+    }
 }

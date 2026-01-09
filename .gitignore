@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# Build / DerivedData
+DerivedData/
+build/
+
+# SwiftPM
+.swiftpm/
+Package.resolved
+
+# CocoaPods / Carthage (por si acaso)
+Pods/
+Carthage/Build/
