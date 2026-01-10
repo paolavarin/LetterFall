@@ -1,30 +1,10 @@
 import SwiftUI
 
-extension Color {
-    static let lfBackground = Color(hex: "#4A6FA5")   // Azul grisáceo
-    static let lfPrimary = Color(hex: "#3A5BA0")      // Azul profundo
-    static let lfAccent = Color(hex: "#E8E8E3")       // Gris muy claro
-    static let lfText = Color.white
-
-    init(hex: String) {
-        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
-        var int: UInt64 = 0
-        Scanner(string: hex).scanHexInt64(&int)
-
-        let r, g, b: UInt64
-        switch hex.count {
-        case 6:
-            r = (int >> 16) & 0xFF
-            g = (int >> 8) & 0xFF
-            b = int & 0xFF
-        default:
-            r = 0; g = 0; b = 0
-        }
-
-        self.init(.sRGB,
-                  red: Double(r) / 255,
-                  green: Double(g) / 255,
-                  blue: Double(b) / 255,
-                  opacity: 1)
-    }
+enum AppColors {
+    static let bgTop = Color(red: 0.20, green: 0.47, blue: 0.52)     // teal
+    static let bgBottom = Color(red: 0.14, green: 0.36, blue: 0.44)  // teal más oscuro
+    static let button = Color(red: 0.12, green: 0.20, blue: 0.33)    // azul oscuro
+    static let buttonPressed = Color(red: 0.10, green: 0.17, blue: 0.28)
+    static let white = Color.white
+    static let softWhite = Color.white.opacity(0.9)
 }
