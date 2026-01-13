@@ -1,11 +1,10 @@
 import SwiftUI
 
 struct HangmanGallowsView: View {
-    /// 0 = nada, 6 = completo
     let stage: Int
     var lineColor: Color = Color.black.opacity(0.85)
 
-    // animación opcional
+ 
     var swingAngle: Double = 0
     var shakeX: CGFloat = 0
 
@@ -25,14 +24,13 @@ struct HangmanGallowsView: View {
             if stage >= 6 { RightLegShape().stroke(lineColor, style: StrokeStyle(lineWidth: 6, lineCap: .round)) }
         }
         .frame(maxWidth: .infinity)
-        .aspectRatio(1.15, contentMode: .fit)     // ✅ asegura que se vea TODO completo
+        .aspectRatio(1.15, contentMode: .fit)
         .padding(.horizontal, 34)
         .rotationEffect(.degrees(swingAngle), anchor: .top)
         .offset(x: shakeX)
     }
 }
 
-// MARK: - Shapes
 private struct GallowsShape: Shape {
     func path(in r: CGRect) -> Path {
         var p = Path()

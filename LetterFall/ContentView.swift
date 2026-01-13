@@ -7,6 +7,6 @@ struct ContentView: View {
         NavigationStack {
             StartView()
         }
-        .environmentObject(game) // ✅ SOLO AQUÍ (una vez)
+        .environmentObject(game) 
     }
 }

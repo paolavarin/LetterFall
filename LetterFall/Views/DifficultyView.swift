@@ -4,15 +4,13 @@ struct DifficultyView: View {
     @EnvironmentObject var game: GameViewModel
     @Environment(\.dismiss) private var dismiss
 
-    // Fondo principal
     private let primaryBlue = Color(red: 47/255, green: 111/255, blue: 126/255)
 
-    // Paleta refinada
     private let titleWhite = Color.white
-    private let ink = Color(red: 28/255, green: 45/255, blue: 74/255)         // texto oscuro elegante
-    private let easyBG = Color(red: 240/255, green: 244/255, blue: 242/255)    // crema
-    private let mediumBG = Color(red: 167/255, green: 186/255, blue: 196/255)  // azul gris claro
-    private let hardBG = Color(red: 24/255, green: 45/255, blue: 78/255)       // navy profundo
+    private let ink = Color(red: 28/255, green: 45/255, blue: 74/255)
+    private let easyBG = Color(red: 240/255, green: 244/255, blue: 242/255)
+    private let mediumBG = Color(red: 167/255, green: 186/255, blue: 196/255)
+    private let hardBG = Color(red: 24/255, green: 45/255, blue: 78/255)
 
     var body: some View {
         ZStack {
@@ -20,7 +18,6 @@ struct DifficultyView: View {
 
             VStack(spacing: 18) {
 
-                // Botón de regreso
                 HStack {
                     Button { dismiss() } label: {
                         Image(systemName: "chevron.left")
@@ -34,7 +31,6 @@ struct DifficultyView: View {
                 .padding(.horizontal, 18)
                 .padding(.top, 8)
 
-                // Título y subtítulo (más grandes y agrupados)
                 VStack(spacing: 8) {
                     Text("LetterFall")
                         .font(.system(size: 48, weight: .heavy))
@@ -44,11 +40,10 @@ struct DifficultyView: View {
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(titleWhite.opacity(0.95))
                 }
-                .padding(.top, 26) // baja el bloque completo
+                .padding(.top, 26)
 
                 Spacer(minLength: 14)
 
-                // Botones de dificultad
                 VStack(spacing: 18) {
                     ForEach(Difficulty.allCases) { diff in
                         NavigationLink {
@@ -76,7 +71,7 @@ struct DifficultyView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    // MARK: - Colores por dificultad
+   
     private func buttonBackground(for diff: Difficulty) -> Color {
         switch diff {
         case .facil:

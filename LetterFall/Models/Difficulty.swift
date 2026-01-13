@@ -15,7 +15,6 @@ enum Difficulty: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Rango de longitud de palabra por dificultad
     var lengthRange: ClosedRange<Int> {
         switch self {
         case .facil: return 4...6
@@ -24,7 +23,6 @@ enum Difficulty: String, CaseIterable, Identifiable {
         }
     }
 
-    /// ✅ Cuántas letras se revelan al iniciar
     var revealedLettersCount: Int {
         switch self {
         case .facil: return 2

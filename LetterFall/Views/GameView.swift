@@ -6,7 +6,6 @@ struct GameView: View {
 
     @State private var showResult = false
 
-    // Animación
     @State private var swingAngle: Double = 0
     @State private var shakeX: CGFloat = 0
     @State private var prevLives: Int = 0
@@ -14,7 +13,6 @@ struct GameView: View {
     var body: some View {
         VStack(spacing: 16) {
 
-            // Top bar
             HStack {
                 Spacer()
                 Text("LetterFall")
@@ -32,7 +30,6 @@ struct GameView: View {
 
             Spacer()
 
-            // ✅ Ahorcado completo
             HangmanGallowsView(
                 stage: hangStage,
                 lineColor: .black.opacity(0.85),
@@ -50,17 +47,14 @@ struct GameView: View {
 
             Spacer()
 
-            // ✅ Teclado más bonito
             LetterKeyboardView(
                 guessed: game.guessed,
                 correct: correctLetters,
                 isDisabled: game.didWin || game.didLose || game.word.isEmpty || game.isLoading
             ) { ch in
-                // Guardamos vidas antes
                 let before = game.remainingLives
                 game.pick(letter: ch)
 
-                // Revisamos si bajó una vida -> animación de error
                 DispatchQueue.main.async {
                     if game.remainingLives < before {
                         animateWrong()
@@ -87,22 +81,18 @@ struct GameView: View {
         }
     }
 
-    // MARK: - Etapas del ahorcado
-    // Convertimos "errores" a 0...6 para el dibujo.
+   
     private var hangStage: Int {
         let mistakes = max(0, game.maxMistakes - game.remainingLives)
         return min(6, mistakes)
     }
 
-    // Letras correctas = letras de la palabra que ya fueron adivinadas
     private var correctLetters: Set<Character> {
         let wordSet = Set(game.word.uppercased().filter { $0.isLetter })
         return wordSet.intersection(game.guessed)
     }
 
-    // MARK: - Animación de fallo (shake + swing colgando)
     private func animateWrong() {
-        // shake
         withAnimation(.easeInOut(duration: 0.08)) { shakeX = -10 }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
             withAnimation(.easeInOut(duration: 0.08)) { shakeX = 10 }
@@ -111,7 +101,6 @@ struct GameView: View {
             withAnimation(.easeOut(duration: 0.10)) { shakeX = 0 }
         }
 
-        // swing
         withAnimation(.easeInOut(duration: 0.22)) { swingAngle = 10 }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) {
             withAnimation(.easeInOut(duration: 0.22)) { swingAngle = -6 }

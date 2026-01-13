@@ -2,7 +2,7 @@
 //  LetterFallUITestsLaunchTests.swift
 //  LetterFallUITests
 //
-//  Created by Paola Vargas on 09/01/26.
+//  Created by Paola Vargas.
 //
 
 import XCTest
@@ -22,8 +22,7 @@ final class LetterFallUITestsLaunchTests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        // Insert steps here to perform after app launch but before taking a screenshot,
-        // such as logging into a test account or navigating somewhere in the app
+        
 
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "Launch Screen"

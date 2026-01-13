@@ -15,7 +15,6 @@ struct ResultView: View {
     var body: some View {
         VStack(spacing: 0) {
 
-            // MARK: Header (LetterFall + corazones)
             HStack {
                 Text("LetterFall")
                     .font(.system(size: 20, weight: .bold))
@@ -35,7 +34,6 @@ struct ResultView: View {
 
             Spacer()
 
-            // MARK: Horca (sin persona si ganó)
             HangmanGallowsView(
                 stage: didWin ? 1 : 6,
                 lineColor: navy.opacity(0.5)
@@ -43,7 +41,6 @@ struct ResultView: View {
             .frame(maxWidth: 280)
             .padding(.bottom, 10)
 
-            // MARK: Textos
             Text(didWin ? "¡FELICIDADES!" : "¡PERDISTE!")
                 .font(.system(size: 42, weight: .heavy))
                 .foregroundStyle(didWin ? winGreen : .red)
@@ -60,7 +57,6 @@ struct ResultView: View {
 
             Spacer()
 
-            // MARK: Botón
             Button {
                 game.startNewGame(difficulty: difficulty)
                 dismiss()

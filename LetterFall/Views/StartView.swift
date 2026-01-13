@@ -7,9 +7,9 @@ struct StartView: View {
 
     @State private var show = false
 
-    // Animación “colgando”
+   
     @State private var logoArrived = false
-    @State private var logoAngle: Double = -35   // empieza inclinado (como cayendo/colgando)
+    @State private var logoAngle: Double = -35
     @State private var logoOpacity: Double = 0.0
 
     var body: some View {
@@ -36,19 +36,19 @@ struct StartView: View {
                         .padding(.top, 8)
                         .padding(.bottom, 6)
 
-                        // ✅ Arranca fuera (esquina superior izquierda)
+                        
                         .offset(
                             x: logoArrived ? 0 : -240,
                             y: logoArrived ? 0 : -260
                         )
 
-                        // ✅ “Colgando” desde la esquina (ancla topLeading)
+                       
                         .rotationEffect(.degrees(logoAngle), anchor: .topLeading)
 
-                        // Un poquito de sombra para que se note el movimiento
+                        
                         .shadow(color: .black.opacity(0.35), radius: 14, x: 0, y: 10)
 
-                        // Aparición suave
+                       
                         .opacity(logoOpacity)
 
                     NavigationLink {
@@ -85,16 +85,14 @@ struct StartView: View {
         .onAppear {
             show = true
 
-            // 1) aparece y “cae” desde la esquina
             withAnimation(.easeIn(duration: 0.18)) {
                 logoOpacity = 1
             }
             withAnimation(.spring(response: 0.95, dampingFraction: 0.78)) {
                 logoArrived = true
-                logoAngle = 12   // llega “pasándose” un poquito (como peso real)
+                logoAngle = 12
             }
 
-            // 2) balanceo (swing) y asentado
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.70) {
                 withAnimation(.easeInOut(duration: 0.35)) { logoAngle = -8 }
             }
@@ -102,7 +100,7 @@ struct StartView: View {
                 withAnimation(.easeInOut(duration: 0.28)) { logoAngle = 4 }
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.30) {
-                withAnimation(.easeOut(duration: 0.22)) { logoAngle = 0 } // queda quieto
+                withAnimation(.easeOut(duration: 0.22)) { logoAngle = 0 }
             }
         }
         .toolbarBackground(.hidden, for: .navigationBar)
